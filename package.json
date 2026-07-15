@@ -1,0 +1,13 @@
+{
+  "name": "structai-baseplate",
+  "version": "4.0.0",
+  "description": "StructAI BasePlate — structural steel base plate design wizard (IS 800:2007 / AISC 360-22 UI, IS 800/456-style calculation engine). Static client-side app, no build step required.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve . -l 5000",
+    "test": "node tests/regression/baseplate-design.test.js"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "notes": "No runtime dependencies. Tailwind CSS, Three.js, GSAP, and Font Awesome are loaded from CDN in frontend/index.html, exactly as in the original monolith. 'npm start' just serves the static files; nothing is compiled or bundled."
+}

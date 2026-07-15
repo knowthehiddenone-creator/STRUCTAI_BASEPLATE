@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>StructAI BasePlate — AI Copilot for Structural Steel Base Plate Design</title>
+<meta name="description" content="AI-powered structural steel base plate design tool supporting AISC 360-22, IS 800:2007, and ACI 318-19. LTTS Engineering Intelligence Hackathon 2026."/>
+<meta property="og:title" content="StructAI BasePlate — AI Copilot for Structural Steel Base Plate Design"/>
+<meta property="og:description" content="AI-powered structural steel base plate design tool supporting AISC 360-22, IS 800:2007, and ACI 318-19."/>
+<meta property="og:url" content="https://www.onspace.ai"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="OnSpace.AI"/>
+<meta property="og:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9bisht.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="StructAI BasePlate — AI Copilot for Structural Steel Base Plate Design"/>
+<meta name="twitter:description" content="AI-powered structural steel base plate design tool supporting AISC 360-22, IS 800:2007, and ACI 318-19."/>
+<meta name="twitter:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9bisht.jpg"/>
+<meta name="twitter:url" content="https://www.onspace.ai"/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<script src="js/config/tailwind-config.js"></script>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<!--
+  App Shell Markup (landing page + wizard DOM skeleton + modals)
+  ------------------------------------------------------------------
+  Extracted verbatim from the original monolithic index.html
+  (source lines 250-621). No markup, classes, ids, or inline
+  event-handler attributes were altered during this extraction.
+  ------------------------------------------------------------------
+-->
+
+<!-- THREE.JS CANVAS -->
+<canvas id="three-canvas"></canvas>
+<!-- Background overlay -->
+<div class="landing-bg" id="landing-bg"></div>
+
+<!-- ============================================================
+     LANDING PAGE
+     ============================================================ -->
+<div id="landing-page" class="landing-overlay">
+  
+  <!-- HERO SECTION -->
+  <section class="landing-section" style="min-height:100vh;">
+    <div class="w-full max-w-2xl mx-auto px-6 text-center py-16">
+      
+      <!-- Eyebrow -->
+      <div id="hero-eyebrow" class="mb-5 opacity-0">
+        <span style="font-size:11px; font-weight:600; color:#0969DA; letter-spacing:0.12em; text-transform:uppercase;">
+          ★ LTTS Engineering Intelligence Hackathon 2026
+        </span>
+      </div>
+      
+      <!-- Headline -->
+      <h1 id="hero-h1" class="opacity-0" style="font-size:clamp(36px,6vw,60px); font-weight:700; color:#1F2328; line-height:1.1; margin-bottom:16px; letter-spacing:-0.02em;">
+        Struct<span class="gradient-text">AI</span> BasePlate
+      </h1>
+      
+      <!-- Sub-headline -->
+      <p id="hero-sub" class="opacity-0" style="font-size:clamp(16px,2.5vw,20px); color:#656D76; font-weight:400; line-height:1.6; margin-bottom:28px; max-width:560px; margin-left:auto; margin-right:auto;">
+        AI Copilot for Structural Steel Base Plate Design.<br/>
+        Real-time validation. Step-by-step calculations. Code-compliant.
+      </p>
+      
+      <!-- Code pills -->
+      <div id="hero-pills" class="flex flex-wrap gap-2 justify-center mb-8 opacity-0">
+        <span class="code-pill"><i class="fas fa-book" style="font-size:10px;"></i>AISC 360-22</span>
+        <span class="code-pill"><i class="fas fa-book" style="font-size:10px;"></i>IS 800:2007</span>
+        <span class="code-pill"><i class="fas fa-book" style="font-size:10px;"></i>ACI 318-19</span>
+        <span class="code-pill"><i class="fas fa-book" style="font-size:10px;"></i>ASCE 7-22</span>
+        <span class="code-pill"><i class="fas fa-book" style="font-size:10px;"></i>IS 456:2000</span>
+      </div>
+      
+      <!-- CTA -->
+      <div id="hero-cta" class="flex flex-wrap gap-3 justify-center mb-12 opacity-0">
+        <button onclick="openApp()" class="btn-primary" style="padding:14px 32px; font-size:16px; border-radius: 8px;">
+          Start New Design <i class="fas fa-arrow-right" style="font-size:14px;"></i>
+        </button>
+        <button onclick="scrollToFeatures()" class="btn-secondary" style="padding:14px 24px; font-size:15px; border-radius:8px;">
+          Learn More
+        </button>
+      </div>
+      
+      <!-- Version badge -->
+      <div class="flex items-center justify-center gap-3">
+        <span class="status-badge badge-pass">v4.0 FINAL</span>
+        <span style="font-size:12px; color:#8C959F;">All reviewer comments integrated · RC-1 to RC-15</span>
+      </div>
+    </div>
+    
+    <!-- Scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-bounce" style="color:#8C959F; font-size:12px; text-align:center;">
+      <div style="margin-bottom:4px;">↓ Scroll to explore</div>
+      <i class="fas fa-chevron-down" style="font-size:12px;"></i>
+    </div>
+  </section>
+  
+  <!-- STATS SECTION -->
+  <section id="stats-section" class="py-16 w-full" style="background: rgba(255,255,255,0.92); border-top: 1px solid #EAEEF2; border-bottom: 1px solid #EAEEF2;">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="stat-item">
+          <div class="stat-num" id="stat1">0</div>
+          <div class="stat-label">Python Modules</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat2">0</div>
+          <div class="stat-label">Design Codes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat3">0</div>
+          <div class="stat-label">Report Sections</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="stat4">0</div>
+          <div class="stat-label">Seconds Design Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- FEATURES SECTION -->
+  <section id="features-section" class="py-20 w-full" style="background: rgba(246,248,250,0.95);">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 style="font-size:28px; font-weight:700; color:#1F2328; margin-bottom:8px;">Engineering Intelligence, Delivered</h2>
+        <p style="font-size:15px; color:#656D76;">Every reviewer comment addressed. Every calculation transparent.</p>
+      </div>
+      
+      <!-- Feature cards grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        
+        <!-- Card 1 -->
+        <div class="feature-card p-6 rounded-xl" style="background:#FFFFFF; border:1px solid #EAEEF2;">
+          <div class="mb-4" style="width:44px; height:44px; background:#DDF4FF; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+            <i class="fas fa-check-double" style="color:#0969DA; font-size:18px;"></i>
+          </div>
+          <h3 style="font-size:16px; font-weight:600; color:#1F2328; margin-bottom:8px;">Real-Time Validation</h3>
+          <p style="font-size:13px; color:#656D76; line-height:1.6; margin-bottom:12px;">Every field validates on blur with instant feedback. No silent auto-corrections — only explicit warnings with override confirmations.</p>
+          <div class="flex flex-wrap gap-1">
+            <span class="code-pill" style="font-size:10px;">RC-1 Blur Validation</span>
+            <span class="code-pill" style="font-size:10px;">RC-2 No Silent Fix</span>
+          </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="feature-card p-6 rounded-xl" style="background:#FFFFFF; border:1px solid #EAEEF2;">
+          <div class="mb-4" style="width:44px; height:44px; background:#DAFBE1; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+            <i class="fas fa-layer-group" style="color:#1A7F37; font-size:18px;"></i>
+          </div>
+          <h3 style="font-size:16px; font-weight:600; color:#1F2328; margin-bottom:8px;">Dual Code Path</h3>
+          <p style="font-size:13px; color:#656D76; line-height:1.6; margin-bottom:12px;">AISC 360-22 LRFD/ASD and IS 800:2007 LSM with genuinely different Pedestal vs Slab calculation paths per ACI 318-19 Chapter 17.</p>
+          <div class="flex flex-wrap gap-1">
+            <span class="code-pill" style="font-size:10px;">RC-10 Ped vs Slab</span>
+            <span class="code-pill" style="font-size:10px;">RC-5 Unit Auto-Switch</span>
+          </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="feature-card p-6 rounded-xl" style="background:#FFFFFF; border:1px solid #EAEEF2;">
+          <div class="mb-4" style="width:44px; height:44px; background:#FFF8C5; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+            <i class="fas fa-file-code" style="color:#9A6700; font-size:18px;"></i>
+          </div>
+          <h3 style="font-size:16px; font-weight:600; color:#1F2328; margin-bottom:8px;">Full Traceability</h3>
+          <p style="font-size:13px; color:#656D76; line-height:1.6; margin-bottom:12px;">Step-by-step calculation sheets with formula name, equation, code clause, and all intermediate values. Zero black boxes.</p>
+          <div class="flex flex-wrap gap-1">
+            <span class="code-pill" style="font-size:10px;">RC-12 Formula Trace</span>
+            <span class="code-pill" style="font-size:10px;">RC-14 Step-by-Step</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Second row - reviewer features bento -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- ASCE combos -->
+        <div class="feature-card p-6 rounded-xl" style="background:#FFFFFF; border:1px solid #EAEEF2;">
+          <div class="flex items-start gap-4">
+            <div style="width:40px; height:40px; background:#DDF4FF; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-list-ol" style="color:#0969DA;"></i>
+            </div>
+            <div>
+              <h3 style="font-size:15px; font-weight:600; color:#1F2328; margin-bottom:4px;">ASCE 7-22 Load Combinations</h3>
+              <p style="font-size:13px; color:#656D76; line-height:1.5;">8 LRFD combos + 8 ASD combos auto-populated from code selection. IS 875/IS 1893 combos for Indian code path. Governing combo auto-highlighted.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 5-level warnings -->
+        <div class="feature-card p-6 rounded-xl" style="background:#FFFFFF; border:1px solid #EAEEF2;">
+          <div class="flex items-start gap-4">
+            <div style="width:40px; height:40px; background:#FFEBE9; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-shield-halved" style="color:#CF222E;"></i>
+            </div>
+            <div>
+              <h3 style="font-size:15px; font-weight:600; color:#1F2328; margin-bottom:4px;">5-Level Warning System</h3>
+              <p style="font-size:13px; color:#656D76; line-height:1.5;">INFO → CAUTION → WARNING → CRITICAL → REDESIGN REQUIRED. Every warning shows code clause, what failed, and specific fix recommendations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- RC CHECKLIST -->
+  <section class="py-16 w-full" style="background: rgba(255,255,255,0.92); border-top:1px solid #EAEEF2;">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-10">
+        <h2 style="font-size:24px; font-weight:700; color:#1F2328; margin-bottom:6px;">All Reviewer Comments Addressed</h2>
+        <p style="font-size:14px; color:#656D76;">RC-1 through RC-15 — 50% → 100%</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-1</strong> Real-time blur validation</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-2</strong> No silent plate auto-adjust</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-3</strong> Sign convention +P/−P</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-4</strong> Load combo auto-fill</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-5</strong> Unit auto-switch on code</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-6</strong> Section dims lock</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-7</strong> Column type ↔ section linked</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-8</strong> Material defaults pre-selected</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-9</strong> Tabs reorganised by function</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-10</strong> Pedestal vs Slab genuinely differ</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-11</strong> 3D landing page scene</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-12</strong> Formula traceability</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-13</strong> 5-level warning system</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-14</strong> Step-by-step calc sheet</div></div>
+        <div class="check-item pass"><i class="fas fa-check" style="color:#1A7F37; font-size:12px; margin-top:1px;"></i><div><strong>RC-15</strong> ASCE 7-22 load combos</div></div>
+      </div>
+      
+      <div class="text-center mt-10">
+        <button onclick="openApp()" class="btn-primary" style="padding:14px 40px; font-size:16px; border-radius:8px;">
+          Open Design Tool <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="py-8 w-full text-center" style="background:rgba(255,255,255,0.9); border-top:1px solid #EAEEF2;">
+    <p style="font-size:13px; color:#8C959F;">StructAI BasePlate v4.0 · LTTS Engineering Intelligence Hackathon 2026 · AISC 360-22 | IS 800:2007 | ACI 318-19</p>
+  </footer>
+
+</div><!-- /landing-page -->
+
+
+<!-- ============================================================
+     APP PAGE — DESIGN TOOL
+     ============================================================ -->
+<div id="app-page">
+  
+  <!-- STICKY HEADER -->
+  <header class="tool-header" style="height:56px;">
+    <div class="flex items-center justify-between h-full px-4 max-w-screen-2xl mx-auto">
+      <div class="flex items-center gap-3">
+        <button onclick="backToLanding()" style="color:#656D76; font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer; background:none; border:none; padding:0;">
+          <i class="fas fa-chevron-left" style="font-size:11px;"></i> Home
+        </button>
+        <span style="color:#D0D7DE;">|</span>
+        <span style="font-size:15px; font-weight:700; color:#1F2328;">Struct<span style="color:#0969DA;">AI</span> BasePlate</span>
+        <span class="status-badge badge-pass" style="font-size:10px;">v4.0</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="unit-toggle" class="flex items-center gap-1 p-1 rounded-lg" style="background:#F6F8FA; border:1px solid #EAEEF2;">
+          <button id="unit-si" onclick="setUnits(&#39;SI&#39;)" class="px-3 py-1 rounded-md text-xs font-semibold transition-all" style="background:#0969DA; color:white;">SI (kN/mm)</button>
+          <button id="unit-us" onclick="setUnits(&#39;US&#39;)" class="px-3 py-1 rounded-md text-xs font-semibold transition-all" style="color:#656D76;">US (kips/in)</button>
+        </div>
+        <button onclick="generateReport()" class="btn-primary" style="padding:7px 14px; font-size:13px;">
+          <i class="fas fa-file-pdf"></i> PDF Report
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <!-- PROGRESS BAR -->
+  <div style="background:#FFFFFF; border-bottom:1px solid #EAEEF2; padding:0 16px; overflow-x:auto;">
+    <div class="flex items-center gap-0 py-3" style="min-width:600px; max-width:1000px; margin:0 auto;">
+      <div id="prog-steps"></div>
+    </div>
+  </div>
+  
+  <!-- MAIN LAYOUT -->
+  <div class="flex" style="min-height:calc(100vh - 106px); max-width:1400px; margin:0 auto;">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar-desktop" style="width:220px; flex-shrink:0; padding:16px 12px; background:#FFFFFF; border-right:1px solid #EAEEF2; position:sticky; top:106px; height:calc(100vh - 106px); overflow-y:auto;">
+      <div style="font-size:11px; font-weight:600; color:#8C959F; text-transform:uppercase; letter-spacing:0.08em; padding:0 12px; margin-bottom:8px;">Design Steps</div>
+      <nav id="sidebar-nav"></nav>
+      
+      <div class="section-rule my-4"></div>
+      
+      <div style="padding:0 4px;">
+        <div style="font-size:11px; font-weight:600; color:#8C959F; text-transform:uppercase; letter-spacing:0.08em; padding:0 8px; margin-bottom:8px;">Quick Info</div>
+        <div id="quick-info" style="font-size:12px; color:#656D76; padding:0 8px; line-height:1.7;">
+          <div>Code: <strong id="qi-code">—</strong></div>
+          <div>Method: <strong id="qi-method">—</strong></div>
+          <div>Column: <strong id="qi-col">—</strong></div>
+          <div>Plate: <strong id="qi-plate">—</strong></div>
+          <div>Support: <strong id="qi-support">—</strong></div>
+          <div id="qi-cond-row" class="mt-1" style="display:none;">Condition: <span id="qi-cond"></span></div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 main-tool" style="padding:24px; min-width:0; background:#F6F8FA;">
+      <div id="step-content" style="max-width:800px; margin:0 auto;"></div>
+    </main>
+    
+    <!-- RIGHT PANEL -->
+    <aside class="hidden lg:block" style="width:280px; flex-shrink:0; padding:16px; background:#FFFFFF; border-left:1px solid #EAEEF2;">
+      <div class="right-panel-sticky">
+        <div style="font-size:11px; font-weight:600; color:#8C959F; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px;">Design Status</div>
+        
+        <!-- Overall status -->
+        <div id="rp-status" class="p-3 rounded-lg mb-4" style="background:#F6F8FA; border:1px solid #EAEEF2;">
+          <div class="flex items-center justify-between mb-2">
+            <span style="font-size:13px; font-weight:600; color:#1F2328;">Overall</span>
+            <span id="rp-overall-badge" class="status-badge badge-pass">PASS</span>
+          </div>
+          <div id="rp-checks" style="font-size:12px; color:#656D76;"></div>
+        </div>
+        
+        <!-- Utilisation summary -->
+        <div style="font-size:11px; font-weight:600; color:#8C959F; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Utilisation</div>
+        <div id="rp-util-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+        
+        <!-- Warnings summary -->
+        <div style="font-size:11px; font-weight:600; color:#8C959F; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Warnings</div>
+        <div id="rp-warnings" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+    </aside>
+    
+  </div><!-- /main layout -->
+
+</div><!-- /app-page -->
+
+<!-- MODAL: Plate Size Override -->
+<div id="modal-platesize" class="modal-overlay">
+  <div class="modal-box">
+    <div class="p-6">
+      <div class="flex items-start gap-3 mb-4">
+        <div style="width:40px; height:40px; background:#FFEBE9; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <i class="fas fa-exclamation-triangle" style="color:#CF222E; font-size:18px;"></i>
+        </div>
+        <div>
+          <h3 style="font-size:16px; font-weight:600; color:#1F2328; margin-bottom:4px;">Plate Size Warning</h3>
+          <p id="modal-msg" style="font-size:13px; color:#656D76; line-height:1.5;"></p>
+        </div>
+      </div>
+      <div class="p-3 rounded-lg mb-5 warn-3" style="font-size:12px;">
+        <strong>⚠ RC-2 Compliance:</strong> Plate dimensions are NEVER auto-corrected. You must explicitly confirm or revise.
+      </div>
+      <div class="flex gap-3">
+        <button onclick="closeModal(&#39;modal-platesize&#39;)" class="btn-primary" style="flex:1; justify-content:center;">Revise Input</button>
+        <button onclick="overridePlateSize()" class="btn-secondary" style="flex:1; justify-content:center; border-color:#D4A72C; color:#9A6700;">Override (Confirm)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Section Override -->
+<div id="modal-section" class="modal-overlay">
+  <div class="modal-box">
+    <div class="p-6">
+      <div class="flex items-start gap-3 mb-4">
+        <div style="width:40px; height:40px; background:#FFF8C5; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <i class="fas fa-lock" style="color:#9A6700; font-size:18px;"></i>
+        </div>
+        <div>
+          <h3 style="font-size:16px; font-weight:600; color:#1F2328; margin-bottom:4px;">Section Dimensions Locked</h3>
+          <p style="font-size:13px; color:#656D76; line-height:1.5;">You have manually edited dimensions. Changing the section designation will overwrite your changes.</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="closeModal(&#39;modal-section&#39;)" class="btn-primary" style="flex:1; justify-content:center;">Cancel</button>
+        <button onclick="confirmSectionOverride()" class="btn-secondary" style="flex:1; justify-content:center;">Overwrite</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Report -->
+<div id="modal-report" class="modal-overlay">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 style="font-size:16px; font-weight:600; color:#1F2328;">PDF Report Generated</h3>
+        <button onclick="closeModal(&#39;modal-report&#39;)" style="color:#656D76; background:none; border:none; cursor:pointer;"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="p-4 rounded-xl mb-4" style="background:#DAFBE1; border:1px solid #4AC26B;">
+        <div class="flex items-center gap-2 mb-2"><i class="fas fa-check-circle" style="color:#1A7F37;"></i> <strong style="font-size:14px; color:#1A7F37;">Report Ready — 21 Sections</strong></div>
+        <div style="font-size:12px; color:#1A7F37;">Load combination used · Sign convention · Pedestal/Slab mode · All 17 checks with step-by-step calculations</div>
+      </div>
+      <div id="report-content" style="font-size:12px; color:#656D76; max-height:280px; overflow-y:auto; background:#F6F8FA; border:1px solid #EAEEF2; border-radius:8px; padding:12px; font-family:ui-monospace, monospace; line-height:1.7;"></div>
+      <div class="flex gap-3 mt-4">
+        <button onclick="closeModal(&#39;modal-report&#39;)" class="btn-secondary" style="flex:1; justify-content:center;">Close</button>
+        <button onclick="closeModal(&#39;modal-report&#39;)" class="btn-primary" style="flex:1; justify-content:center;"><i class="fas fa-download"></i> Download PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ============================================================
+     App scripts — classic (non-module) scripts, loaded in the same
+     dependency order as the original monolith's top-to-bottom
+     definition order. Kept as classic scripts deliberately: the
+     markup above uses 40+ inline onclick="..." / oninput="..." /
+     onchange="..." handlers that resolve function names off the
+     global (window) scope. Switching to <script type="module">
+     would silently break every one of those handlers unless each
+     referenced function were individually re-attached to window.
+     See ARCHITECTURE.md → "Why classic scripts, not ES modules".
+     ============================================================ -->
+<script src="js/state/app-state.js"></script>
+<script src="js/data/sections-database.js"></script>
+<script src="js/data/load-combinations.js"></script>
+<script src="js/data/material-grades.js"></script>
+
+<script src="js/components/three-viz.js"></script>
+<script src="js/components/landing-animations.js"></script>
+<script src="js/components/wizard-controller.js"></script>
+
+<script src="js/pages/step1-code-project.js"></script>
+<script src="js/forms/code-and-units.js"></script>
+<script src="js/pages/step2-nl-input.js"></script>
+<script src="js/pages/step3-materials.js"></script>
+<script src="js/forms/material-handlers.js"></script>
+<script src="js/pages/step4-geometry.js"></script>
+<script src="js/forms/section-geometry-handlers.js"></script>
+<script src="js/pages/step5-loads.js"></script>
+<script src="js/forms/load-handlers.js"></script>
+<script src="js/pages/step6-anchors.js"></script>
+<script src="js/forms/anchor-handlers.js"></script>
+<script src="js/pages/step7-bearing.js"></script>
+<script src="js/pages/step8-plate.js"></script>
+<script src="js/pages/step9-anchor-check.js"></script>
+<script src="js/components/anchor-checks.js"></script>
+<script src="js/pages/step10-summary.js"></script>
+
+<script src="../calculations/shared/baseplate-design.js"></script>
+<script src="js/calculations/baseplate-design.js"></script>
+<script src="js/components/right-panel.js"></script>
+<script src="js/components/modals.js"></script>
+<script src="../reports/generators/text-report-generator.js"></script>
+<script src="js/utils/helpers.js"></script>
+
+<script src="js/main.js"></script>
+</body></html>

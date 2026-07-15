@@ -1,0 +1,42 @@
+[
+  {
+    "id": "default-state-ismb300-compression",
+    "code": "IS800",
+    "N": 500, "B": 500, "pedL": 600, "pedB": 600,
+    "fck": 30, "d": 300, "bf": 140, "plateFy": 250, "tp": 25,
+    "anchorGrade": "IS 1367 Class 8.8", "anchorDia": 24,
+    "P": 800, "Mx": 60, "anchorCount": 4
+  },
+  {
+    "id": "uplift-case-negative-P",
+    "code": "IS800",
+    "N": 500, "B": 500, "pedL": 600, "pedB": 600,
+    "fck": 30, "d": 300, "bf": 140, "plateFy": 250, "tp": 25,
+    "anchorGrade": "IS 1367 Class 8.8", "anchorDia": 24,
+    "P": -150, "Mx": 60, "anchorCount": 4
+  },
+  {
+    "id": "aisc-code-selected-same-formula-path",
+    "code": "AISC_LRFD",
+    "N": 500, "B": 500, "pedL": 600, "pedB": 600,
+    "fck": 30, "d": 300, "bf": 140, "plateFy": 250, "tp": 25,
+    "anchorGrade": "ASTM F1554 Gr.55", "anchorDia": 24,
+    "P": 800, "Mx": 60, "anchorCount": 4
+  },
+  {
+    "id": "thin-plate-redesign-case",
+    "code": "IS800",
+    "N": 500, "B": 500, "pedL": 600, "pedB": 600,
+    "fck": 25, "d": 400, "bf": 180, "plateFy": 250, "tp": 12,
+    "anchorGrade": "IS 1367 Class 8.8", "anchorDia": 20,
+    "P": 1200, "Mx": 120, "anchorCount": 4
+  },
+  {
+    "id": "high-moment-anchor-tension-case",
+    "code": "IS800",
+    "N": 600, "B": 600, "pedL": 800, "pedB": 800,
+    "fck": 35, "d": 350, "bf": 140, "plateFy": 250, "tp": 30,
+    "anchorGrade": "IS 1367 Class 4.6", "anchorDia": 20,
+    "P": 200, "Mx": 300, "anchorCount": 6
+  }
+]
